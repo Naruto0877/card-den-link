@@ -34,7 +34,11 @@
     by('go').href = url;
     by('type').textContent = 'If it doesn’t open, type this in your browser: ' + m[1];
     by('go').hidden = by('type').hidden = false;
-    location.replace(url);
+    // Android opens Card Den if it's installed, and the browser goes on to the table if it isn't. Some browsers don't know this kind of link, so they get the plain one after a moment.
+    if (/Android/i.test(navigator.userAgent)) {
+      setTimeout(function () { if (!document.hidden) location.replace(url); }, 2000);
+      location.replace('intent://join?at=' + m[1] + '&c=' + m[2] + '#Intent;scheme=cardden;package=com.cardden.app;S.browser_fallback_url=' + encodeURIComponent(url) + ';end');
+    } else location.replace(url);
   }
 </script>
 </html>
