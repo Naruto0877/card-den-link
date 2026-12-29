@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Card Den</title>
+<meta property="og:title" content="Card Den: come and play cards">
+<meta property="og:description" content="Get on the same WiFi as the host first, then open this.">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; color: #1f1c4a; font: 700 18px/1.4 ui-rounded, "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif;
+    background: repeating-conic-gradient(from 0deg at 50% 45%, #f28f9d 0 9deg, #f59eaa 9deg 18deg); }
+  main { box-sizing: border-box; width: min(92vw, 380px); margin: 24px 0; padding: 28px 24px; text-align: center; background: #fff8e6; border: 4px solid #1f1c4a; border-radius: 20px; }
+  h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.1; }
+  p { margin: 0 0 16px; overflow-wrap: anywhere; }
+  a { display: block; padding: 14px; color: inherit; font-size: 20px; text-decoration: none; background: #f7b924; border: 4px solid #1f1c4a; border-radius: 99px; }
+  a:focus-visible { outline: 4px solid #0f7672; outline-offset: 3px; }
+  p:last-child { margin: 16px 0 0; }
+  [hidden] { display: none; }
+</style>
+<main>
+  <h1>Card Den</h1>
+  <p id="say">This link has no table in it. Ask your host for a new one.</p>
+  <a id="go" hidden>Open the table</a>
+  <p id="type" hidden></p>
+</main>
+<script>
+  // The table is on the host's phone, so it only has an http address. WhatsApp opens every link as https, so the link comes here first.
+  // The address is after the #, which browsers don't send to the website. Only home addresses count, so nobody can use this page to send people elsewhere.
+  var m = /^#((?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}:808[012])\/([A-Z2-9]{4})$/.exec(location.hash);
+  if (m) {
+    var url = 'http://' + m[1] + '/?c=' + m[2], by = function (id) { return document.getElementById(id); };
+    by('say').textContent = 'Opening the table. You need to be on the same WiFi as the host.';
+    by('go').href = url;
+    by('type').textContent = 'If it doesn’t open, type this in your browser: ' + m[1];
+    by('go').hidden = by('type').hidden = false;
+    location.replace(url);
+  }
+</script>
+</html>
